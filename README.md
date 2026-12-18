@@ -9,7 +9,7 @@ Marketing site for Nearpeak, built with [Astro](https://astro.build) and deploye
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321/nearpeak-website/
+npm run dev      # http://localhost:4321/
 npm run build    # outputs to dist/
 ```
 
@@ -23,5 +23,5 @@ All copy, plans and prices live in `src/i18n/`:
 
 ## Deployment
 
-Every push to `main` builds and deploys the site through `.github/workflows/deploy.yml`.
-When a custom domain is added, update `site` and remove `base` in `astro.config.mjs`.
+- **Production:** https://nearpeak.dev on Cloudflare Pages (build command `npm run build`, output `dist`).
+- **Preview:** GitHub Pages, built by `.github/workflows/deploy.yml` with `SITE_URL`/`BASE_PATH` overrides.

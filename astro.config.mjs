@@ -1,10 +1,13 @@
 import { defineConfig } from 'astro/config';
 
-// GitHub Pages project site: https://<user>.github.io/nearpeak-website/
-// When a custom domain is added, set `site` to it and remove `base`.
+// Production: https://nearpeak.dev (Cloudflare Pages, served from the root).
+// The GitHub Pages workflow overrides these to serve from /nearpeak-website/.
+const site = process.env.SITE_URL ?? 'https://nearpeak.dev';
+const base = process.env.BASE_PATH ?? '/';
+
 export default defineConfig({
-  site: 'https://camilojimenez19.github.io',
-  base: '/nearpeak-website',
+  site,
+  base,
   trailingSlash: 'always',
   i18n: {
     defaultLocale: 'en',
