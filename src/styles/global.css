@@ -287,7 +287,7 @@ body.has-pointer .cursor-glow { opacity: 1; }
 .next-card h3 { font-size: 1.7rem; margin-bottom: 12px; }
 .next-card p { color: var(--muted); margin-bottom: 28px; }
 .next-card .btn { align-self: flex-start; }
-.next-peaks { position: absolute; top: 34px; right: 30px; width: 120px; opacity: 0.9; }
+.next-peaks { align-self: flex-end; width: 120px; opacity: 0.9; margin-bottom: auto; padding-bottom: 28px; flex: none; }
 .next-peaks .peak { stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ease); }
 .next-card.visible .next-peaks .peak { stroke-dashoffset: 0; }
 .next-card.visible .next-peaks .peak-tall { transition-delay: 0.3s; }
@@ -400,6 +400,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .tab { flex: none; }
   .plans-grid.cols-3, .plans-grid.cols-2 { grid-template-columns: minmax(0, 440px); }
   .case-card { grid-template-columns: 1fr; }
+  .next-card { min-height: 0; }
+  .next-peaks { width: 96px; padding-bottom: 20px; }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
