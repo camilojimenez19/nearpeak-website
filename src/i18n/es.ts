@@ -14,7 +14,7 @@ export const es: Dictionary = {
     titleAccent: 'a la cima',
     titleEnd: 'en digital.',
     lead: 'Páginas web, tiendas en línea, marca, contenido para redes y Meta Ads. El mismo nivel que entregamos a clientes en Estados Unidos, con precios en pesos.',
-    primary: 'Escríbenos por WhatsApp',
+    primary: 'Agenda una videollamada gratis',
     secondary: 'Ver planes',
     chips: ['Precios en COP', 'Atención por WhatsApp', 'Diseño 100% a la medida'],
   },

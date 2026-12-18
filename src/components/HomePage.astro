@@ -15,7 +15,6 @@ const base = import.meta.env.BASE_URL;
 const otherLangHref = lang === 'en' ? `${base}es/` : base;
 const otherLangCode = lang === 'en' ? 'ES' : 'EN';
 const waHref = whatsappLink(t.contact.whatsappIntro);
-const heroPrimaryHref = lang === 'es' ? waHref : contact.calendlyUrl;
 const year = new Date().getFullYear();
 ---
 <BaseLayout lang={lang} t={t}>
@@ -63,7 +62,7 @@ const year = new Date().getFullYear();
           </h1>
           <p class="lead reveal">{t.hero.lead}</p>
           <div class="hero-ctas reveal">
-            <a class="btn btn-primary magnetic" href={heroPrimaryHref} target="_blank" rel="noopener" data-calendly={lang === 'en' ? '' : undefined}>
+            <a class="btn btn-primary magnetic" href={contact.calendlyUrl} target="_blank" rel="noopener" data-calendly>
               {t.hero.primary}
               <span class="arrow" aria-hidden="true">→</span>
             </a>
