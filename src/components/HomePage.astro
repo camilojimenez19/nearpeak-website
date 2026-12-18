@@ -1,0 +1,344 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from './Icon.astro';
+import Peaks from './Peaks.astro';
+import { dictionaries, type Lang } from '../i18n';
+import { contact, whatsappLink } from '../i18n/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = dictionaries[lang];
+const base = import.meta.env.BASE_URL;
+const otherLangHref = lang === 'en' ? `${base}es/` : base;
+const otherLangCode = lang === 'en' ? 'ES' : 'EN';
+const waHref = whatsappLink(t.contact.whatsappIntro);
+const heroPrimaryHref = lang === 'es' ? waHref : '#contact';
+const year = new Date().getFullYear();
+---
+<BaseLayout lang={lang} t={t}>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href={lang === 'en' ? base : `${base}es/`} aria-label="Nearpeak">
+        <img src={`${base}brand/logo-horizontal.svg`} alt="Nearpeak" width="150" height="53" />
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="#services">{t.nav.services}</a>
+        <a href="#why">{t.nav.why}</a>
+        <a href="#process">{t.nav.process}</a>
+        <a href="#plans">{t.nav.plans}</a>
+        <a href="#work">{t.nav.work}</a>
+        <a href="#faq">{t.nav.faq}</a>
+      </nav>
+      <div class="header-actions">
+        <a class="lang-switch" href={otherLangHref} hreflang={otherLangCode.toLowerCase()} title={t.footer.switchLabel}>
+          <span class:list={[{ active: lang === 'en' }]}>EN</span>
+          <span class:list={[{ active: lang === 'es' }]}>ES</span>
+        </a>
+        <a class="btn btn-primary btn-sm magnetic" href="#contact">{t.nav.cta}</a>
+        <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="grid-floor"></div>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">{t.hero.eyebrow}</p>
+          <h1 class="hero-title reveal">
+            {t.hero.titleStart} <span class="accent">{t.hero.titleAccent}</span> {t.hero.titleEnd}
+          </h1>
+          <p class="lead reveal">{t.hero.lead}</p>
+          <div class="hero-ctas reveal">
+            <a class="btn btn-primary magnetic" href={heroPrimaryHref} target={lang === 'es' ? '_blank' : undefined} rel={lang === 'es' ? 'noopener' : undefined}>
+              {t.hero.primary}
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-ghost" href="#plans">{t.hero.secondary}</a>
+          </div>
+          <ul class="chips reveal">
+            {t.hero.chips.map((chip) => <li>{chip}</li>)}
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="tilt">
+            <Peaks class="hero-peaks" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        {[...t.marquee, ...t.marquee].map((item) => (
+          <span>{item}<i></i></span>
+        ))}
+      </div>
+    </div>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">{t.services.eyebrow}</p>
+          <h2>{t.services.title}</h2>
+          <p class="lead">{t.services.lead}</p>
+        </div>
+        <div class="services-grid">
+          {t.services.items.map((item, i) => (
+            <article class="card service-card spotlight reveal" style={`--delay:${i * 70}ms`}>
+              <span class="service-num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="service-icon"><Icon name={item.icon} /></span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Why -->
+    <section class="section why" id="why">
+      <div class="container why-inner">
+        <div class="section-head reveal">
+          <p class="eyebrow">{t.why.eyebrow}</p>
+          <h2>{t.why.title}</h2>
+          <p class="lead">{t.why.lead}</p>
+          <ul class="why-points">
+            {t.why.points.map((point) => (
+              <li>
+                <strong>{point.title}</strong>
+                <span>{point.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="stats">
+          {t.why.stats.map((stat, i) => (
+            <div class="stat reveal" style={`--delay:${i * 90}ms`}>
+              <span class="stat-value">{stat.value}</span>
+              <span class="stat-label">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">{t.process.eyebrow}</p>
+          <h2>{t.process.title}</h2>
+        </div>
+        <div class="process">
+          <div class="process-line" aria-hidden="true"><span></span></div>
+          <ol class="process-steps">
+          {t.process.steps.map((step, i) => (
+            <li class="process-step reveal" style={`--delay:${i * 110}ms`}>
+              <span class="process-dot">{i + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plans -->
+    <section class="section plans-section" id="plans">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow">{t.plans.eyebrow}</p>
+          <h2>{t.plans.title}</h2>
+          <p class="lead">{t.plans.lead}</p>
+        </div>
+        <div class="tabs reveal" role="tablist" aria-label={t.plans.eyebrow}>
+          <span class="tab-indicator" aria-hidden="true"></span>
+          {t.plans.groups.map((group, i) => (
+            <button
+              class:list={['tab', { active: i === 0 }]}
+              role="tab"
+              type="button"
+              id={`tab-${group.id}`}
+              aria-controls={`panel-${group.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-tab={group.id}
+            >
+              {group.label}
+            </button>
+          ))}
+        </div>
+        {t.plans.groups.map((group, i) => (
+          <div
+            class:list={['plan-panel', { active: i === 0 }]}
+            role="tabpanel"
+            id={`panel-${group.id}`}
+            aria-labelledby={`tab-${group.id}`}
+            hidden={i !== 0}
+          >
+            <div class:list={['plans-grid', `cols-${group.plans.length}`]}>
+              {group.plans.map((plan) => {
+                const numeric = /\d/.test(plan.price);
+                return (
+                  <article class:list={['card plan-card spotlight', { featured: plan.featured }]}>
+                    {plan.featured && <span class="badge">{t.plans.recommended}</span>}
+                    <h3>{plan.name}</h3>
+                    <p class="plan-desc">{plan.description}</p>
+                    <div class="plan-price">
+                      <span class="from">{numeric ? t.plans.from : '\u00a0'}</span>
+                      <span class="amount">{plan.price}</span>
+                      {numeric && <span class="currency">{lang === 'en' ? 'USD' : 'COP'}{plan.period}</span>}
+                    </div>
+                    <ul class="checklist">
+                      {plan.features.map((f) => <li>{f}</li>)}
+                    </ul>
+                    <a
+                      class:list={['btn', plan.featured ? 'btn-primary' : 'btn-ghost', 'btn-block']}
+                      href={whatsappLink(`${t.contact.whatsappIntro} ${group.label}: ${plan.name}`)}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      {t.plans.cta}
+                    </a>
+                  </article>
+                );
+              })}
+            </div>
+            <p class="plan-note">{group.note}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">{t.work.eyebrow}</p>
+          <h2>{t.work.title}</h2>
+        </div>
+        <div class="work-grid">
+          <article class="card case-card reveal">
+            <div class="case-visual" aria-hidden="true">
+              <div class="phone">
+                <div class="phone-bar"></div>
+                <div class="phone-grid">
+                  {Array.from({ length: 9 }).map((_, i) => <span style={`--i:${i}`}></span>)}
+                </div>
+              </div>
+            </div>
+            <div class="case-body">
+              <p class="eyebrow">{t.work.caseTag}</p>
+              <h3>{t.work.caseTitle}</h3>
+              <p>{t.work.caseText}</p>
+              <ul class="tags">
+                {t.work.caseServices.map((s) => <li>{s}</li>)}
+              </ul>
+            </div>
+          </article>
+          <article class="card next-card reveal" style="--delay:120ms">
+            <Peaks class="next-peaks" />
+            <h3>{t.work.nextTitle}</h3>
+            <p>{t.work.nextText}</p>
+            <a class="btn btn-primary magnetic" href="#contact">{t.work.nextCta} <span class="arrow" aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-inner">
+        <div class="section-head reveal">
+          <p class="eyebrow">{t.faq.eyebrow}</p>
+          <h2>{t.faq.title}</h2>
+        </div>
+        <div class="faq-list">
+          {t.faq.items.map((item, i) => (
+            <details class="faq-item reveal" style={`--delay:${i * 60}ms`}>
+              <summary>{item.q}<span class="plus" aria-hidden="true"></span></summary>
+              <div class="faq-answer"><p>{item.a}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <div class="contact-copy">
+            <p class="eyebrow">{t.contact.eyebrow}</p>
+            <h2>{t.contact.title}</h2>
+            <p class="lead">{t.contact.lead}</p>
+            <p class="contact-or">{t.contact.or}</p>
+            <ul class="contact-links">
+              <li>
+                <span>{t.contact.whatsappLabel}</span>
+                <a href={waHref} target="_blank" rel="noopener">{contact.whatsappDisplay}</a>
+              </li>
+              <li>
+                <span>{t.contact.emailLabel}</span>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </li>
+            </ul>
+          </div>
+          <form class="contact-form" data-whatsapp={contact.whatsappNumber} data-intro={t.contact.whatsappIntro}>
+            <label>
+              <span>{t.contact.name}</span>
+              <input name="name" type="text" autocomplete="name" required />
+            </label>
+            <label>
+              <span>{t.contact.business}</span>
+              <input name="business" type="text" autocomplete="organization" />
+            </label>
+            <label>
+              <span>{t.contact.service}</span>
+              <select name="service" required>
+                <option value="" disabled selected>{t.contact.servicePlaceholder}</option>
+                {t.services.items.map((s) => <option value={s.title}>{s.title}</option>)}
+              </select>
+            </label>
+            <label>
+              <span>{t.contact.message}</span>
+              <textarea name="message" rows="4"></textarea>
+            </label>
+            <button class="btn btn-primary btn-block magnetic" type="submit">{t.contact.submit}</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src={`${base}brand/logo-horizontal.svg`} alt="Nearpeak" width="130" height="46" />
+      <p>{t.footer.tagline}</p>
+      <a class="footer-lang" href={otherLangHref}>{t.footer.switchLabel}</a>
+      <p class="copyright">© {year} Nearpeak. {t.footer.rights}</p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href={waHref} target="_blank" rel="noopener" aria-label={t.floatingWhatsapp}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+    <span>{t.floatingWhatsapp}</span>
+  </a>
+</BaseLayout>

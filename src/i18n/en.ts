@@ -1,0 +1,148 @@
+import type { Dictionary } from './types';
+
+export const en: Dictionary = {
+  meta: {
+    title: 'Nearpeak | Nearshore web, branding, content & Meta Ads',
+    description:
+      'Nearpeak is a nearshore studio in Colombia building websites, online stores, brands, social content and Meta Ads for US businesses. Same time zone, bilingual team.',
+    locale: 'en_US',
+  },
+  nav: { services: 'Services', why: 'Why us', process: 'Process', plans: 'Plans', work: 'Work', faq: 'FAQ', cta: 'Book a call' },
+  hero: {
+    eyebrow: 'Nearshore software · Colombia → USA',
+    titleStart: 'Take your business',
+    titleAccent: 'to its peak',
+    titleEnd: 'online.',
+    lead: 'Websites, online stores, brands, social content and Meta Ads, built by a bilingual team in your time zone, at nearshore rates.',
+    primary: 'Book a free call',
+    secondary: 'See plans',
+    chips: ['Same time zone as the US', 'English & Spanish', '100% custom design'],
+  },
+  marquee: ['Websites', 'E-commerce', 'Brand identity', 'Logo design', 'Social media content', 'Meta Ads', 'Landing pages', 'Shopify'],
+  services: {
+    eyebrow: 'What we do',
+    title: 'Everything your brand needs to grow online.',
+    lead: 'One team for your website, your brand and your marketing. No juggling five freelancers.',
+    items: [
+      { icon: 'code', title: 'Websites', text: 'Fast, modern landing pages and multi-page sites that turn visitors into leads.' },
+      { icon: 'cart', title: 'E-commerce', text: 'Shopify stores with your catalog, payments and a design made to sell.' },
+      { icon: 'spark', title: 'Brand identity', text: 'Colors, typography and a brand guide so you look consistent everywhere.' },
+      { icon: 'pen', title: 'Logo design', text: 'A new logo from scratch or a redesign that brings your brand up to date.' },
+      { icon: 'camera', title: 'Social media content', text: 'Reels, posts, carousels and stories with a monthly calendar and copy.' },
+      { icon: 'megaphone', title: 'Meta Ads', text: 'Facebook and Instagram campaigns that bring messages, leads and sales.' },
+    ],
+  },
+  why: {
+    eyebrow: 'Why Nearpeak',
+    title: 'Close enough to collaborate. Priced to let you grow.',
+    lead: 'Nearshore means working with a team that shares your hours and speaks your language, without US agency prices.',
+    stats: [
+      { value: '0–1h', label: 'Time difference with the US East Coast' },
+      { value: '2', label: 'Languages: English & Spanish' },
+      { value: '1', label: 'Team for web, brand and marketing' },
+    ],
+    points: [
+      { title: 'Real-time collaboration', text: 'Calls and replies during your business hours, not overnight.' },
+      { title: 'Bilingual by default', text: 'We create content for English and Hispanic audiences in the US.' },
+      { title: 'Clear plans and prices', text: 'You know what is included and what it costs before we start.' },
+    ],
+  },
+  process: {
+    eyebrow: 'How we work',
+    title: 'From first call to launch in four steps.',
+    steps: [
+      { title: 'Discovery call', text: 'A free 20-minute call to understand your business and goals.' },
+      { title: 'Proposal', text: 'A clear proposal with scope, timeline and price. No surprises.' },
+      { title: 'Design & build', text: 'We design, build and share progress with you along the way.' },
+      { title: 'Launch & grow', text: 'We launch, measure and keep improving with content and ads.' },
+    ],
+  },
+  plans: {
+    eyebrow: 'Plans',
+    title: 'Pick a starting point. We tailor the rest.',
+    lead: 'Prices are starting points in USD. Every project gets a proposal based on what you need.',
+    from: 'From',
+    recommended: 'Recommended',
+    cta: 'Get a quote',
+    groups: [
+      {
+        id: 'web',
+        label: 'Web',
+        note: 'Domain and hosting are paid separately by the client.',
+        plans: [
+          { name: 'Landing page', price: '$150', description: 'One page to present your business.', features: ['Single-page design', 'Contact form', 'Mobile-first', 'Basic SEO'] },
+          { name: 'Website', price: '$550', description: 'Room for all your services.', features: ['3 to 5 pages', 'Organized navigation', 'Contact form & WhatsApp', 'Basic SEO'], featured: true },
+          { name: 'E-commerce', price: 'Custom', description: 'Sell online with Shopify.', features: ['Product catalog', 'Online payments', 'Design adapted to your brand', 'Quote based on your project'] },
+        ],
+      },
+      {
+        id: 'brand',
+        label: 'Branding',
+        note: 'You receive the final files in every format you need.',
+        plans: [
+          { name: 'Logo design', price: '$180', description: 'A new logo or a redesign.', features: ['Logo from scratch or redesign', 'Color and black & white versions', 'Files for web and print'] },
+          { name: 'Brand identity', price: '$270', description: 'Logo plus a complete brand guide.', features: ['2 logo proposals', 'Color palette & typography', 'Brand usage guide', 'Files for web and print'], featured: true },
+        ],
+      },
+      {
+        id: 'social',
+        label: 'Social content',
+        note: 'Up to 2 social networks, content calendar and copy included. 3-month minimum.',
+        plans: [
+          { name: 'Start', price: '$500', period: '/mo', description: '10 pieces per month.', features: ['3 reels', '5 posts', '2 carousels', '7 stories'] },
+          { name: 'Growth', price: '$650', period: '/mo', description: '14 pieces per month.', features: ['5 reels', '5 posts', '4 carousels', '10 stories'], featured: true },
+          { name: 'Élite', price: '$750', period: '/mo', description: '24 pieces per month.', features: ['8 reels', '10 posts', '6 carousels', '16 stories'] },
+        ],
+      },
+      {
+        id: 'ads',
+        label: 'Meta Ads',
+        note: 'Ad spend is paid directly to Meta. We recommend starting from $180/mo.',
+        plans: [
+          { name: 'Start', price: '$280', period: '/mo', description: 'Get in front of the right people.', features: ['Up to 2 campaigns', 'Audience selection', 'One goal: visits or engagement', 'Monthly report & meeting'] },
+          { name: 'Growth', price: '$400', period: '/mo', description: 'Turn reach into leads and sales.', features: ['Up to 5 campaigns', 'Interest & lookalike audiences', 'Goals: leads, messages or sales', 'Report & meeting every 2 weeks'], featured: true },
+        ],
+      },
+    ],
+  },
+  work: {
+    eyebrow: 'Our work',
+    title: 'Brands growing with Nearpeak.',
+    caseTag: 'Tax & accounting · New Jersey',
+    caseTitle: 'Tax Resolution',
+    caseText: 'Monthly Instagram content in Spanish for the Hispanic community in New Jersey, plus Meta Ads campaigns to bring new followers and WhatsApp conversations.',
+    caseServices: ['Social media content', 'Meta Ads', 'Content strategy'],
+    nextTitle: 'Your brand could be next.',
+    nextText: 'Tell us about your business and we will show you what we can build together.',
+    nextCta: 'Start a project',
+  },
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Questions we hear a lot.',
+    items: [
+      { q: 'How long does a website take?', a: 'A landing page usually takes 1 to 2 weeks and a 3 to 5 page site 3 to 4 weeks, depending on how fast we get your content.' },
+      { q: 'What does "nearshore" mean?', a: 'We are based in Colombia, in the same time zone as the US East Coast. You get real-time communication at lower rates than a local agency.' },
+      { q: 'How do payments work?', a: 'Payment is made by bank transfer. Social media plans have a 3-month minimum. Your proposal includes the exact terms.' },
+      { q: 'Is the ad budget included in Meta Ads plans?', a: 'No. Our plans cover strategy and management. The ad budget is paid directly to Meta by you.' },
+      { q: 'Who pays for the domain and hosting?', a: 'The client pays for the domain and hosting so everything stays in your name. We help you set it up.' },
+      { q: 'Can you create content in Spanish?', a: 'Yes. We create content in English, Spanish or both, ideal for reaching Hispanic customers in the US.' },
+    ],
+  },
+  contact: {
+    eyebrow: 'Contact',
+    title: "Let's build something great together.",
+    lead: 'Tell us about your idea. We reply fast, in your time zone.',
+    name: 'Your name',
+    business: 'Business name',
+    service: 'What do you need?',
+    servicePlaceholder: 'Choose a service',
+    message: 'Tell us about your project',
+    submit: 'Send via WhatsApp',
+    whatsappIntro: "Hi Nearpeak! I'd like to talk about a project.",
+    or: 'Or reach us directly',
+    emailLabel: 'Email',
+    whatsappLabel: 'WhatsApp',
+  },
+  footer: { tagline: 'Nearshore software from Colombia.', rights: 'All rights reserved.', switchLabel: 'Ver en español' },
+  floatingWhatsapp: 'Chat on WhatsApp',
+};

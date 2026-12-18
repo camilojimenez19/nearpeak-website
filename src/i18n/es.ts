@@ -1,0 +1,148 @@
+import type { Dictionary } from './types';
+
+export const es: Dictionary = {
+  meta: {
+    title: 'Nearpeak | Páginas web, marca, contenido y Meta Ads en Colombia',
+    description:
+      'Nearpeak crea páginas web, tiendas en línea, identidad de marca, contenido para redes y campañas en Meta Ads para negocios en Colombia, con estándar internacional.',
+    locale: 'es_CO',
+  },
+  nav: { services: 'Servicios', why: 'Por qué', process: 'Proceso', plans: 'Planes', work: 'Proyectos', faq: 'Preguntas', cta: 'Hablemos' },
+  hero: {
+    eyebrow: 'Hecho en Colombia · Estándar internacional',
+    titleStart: 'Lleva tu negocio',
+    titleAccent: 'a la cima',
+    titleEnd: 'en digital.',
+    lead: 'Páginas web, tiendas en línea, marca, contenido para redes y Meta Ads. El mismo nivel que entregamos a clientes en Estados Unidos, con precios en pesos.',
+    primary: 'Escríbenos por WhatsApp',
+    secondary: 'Ver planes',
+    chips: ['Precios en COP', 'Atención por WhatsApp', 'Diseño 100% a la medida'],
+  },
+  marquee: ['Páginas web', 'E-commerce', 'Identidad de marca', 'Diseño de logos', 'Contenido para redes', 'Meta Ads', 'Landing pages', 'Shopify'],
+  services: {
+    eyebrow: 'Qué hacemos',
+    title: 'Todo lo que tu marca necesita para crecer en digital.',
+    lead: 'Un solo equipo para tu página, tu marca y tu mercadeo. Sin coordinar cinco proveedores distintos.',
+    items: [
+      { icon: 'code', title: 'Páginas web', text: 'Landing pages y sitios rápidos y modernos que convierten visitas en clientes.' },
+      { icon: 'cart', title: 'E-commerce', text: 'Tiendas en Shopify con tu catálogo, pagos en línea y un diseño hecho para vender.' },
+      { icon: 'spark', title: 'Identidad de marca', text: 'Colores, tipografías y manual de marca para que te veas igual de bien en todas partes.' },
+      { icon: 'pen', title: 'Diseño de logos', text: 'Un logo desde cero o un rediseño que ponga tu marca al día.' },
+      { icon: 'camera', title: 'Contenido para redes', text: 'Reels, posts, carruseles e historias con calendario mensual y textos listos.' },
+      { icon: 'megaphone', title: 'Meta Ads', text: 'Campañas en Facebook e Instagram que traen mensajes, contactos y ventas.' },
+    ],
+  },
+  why: {
+    eyebrow: 'Por qué Nearpeak',
+    title: 'Calidad de exportación, cerca de ti.',
+    lead: 'Trabajamos con negocios en Estados Unidos y en Colombia. Ese mismo estándar es el que recibe tu marca, con atención directa y precios en pesos.',
+    stats: [
+      { value: 'COP', label: 'Precios claros en pesos colombianos' },
+      { value: '2', label: 'Mercados: Colombia y Estados Unidos' },
+      { value: '1', label: 'Equipo para web, marca y mercadeo' },
+    ],
+    points: [
+      { title: 'Atención directa', text: 'Hablas con quien hace tu proyecto, por WhatsApp o videollamada.' },
+      { title: 'Estándar internacional', text: 'Diseño y código al nivel de lo que exigen clientes en EE. UU.' },
+      { title: 'Planes y precios claros', text: 'Sabes qué incluye y cuánto cuesta antes de empezar.' },
+    ],
+  },
+  process: {
+    eyebrow: 'Cómo trabajamos',
+    title: 'De la primera conversación al lanzamiento en cuatro pasos.',
+    steps: [
+      { title: 'Conversación', text: 'Una llamada o chat gratis para entender tu negocio y tus metas.' },
+      { title: 'Propuesta', text: 'Una propuesta clara con alcance, tiempos y precio. Sin sorpresas.' },
+      { title: 'Diseño y desarrollo', text: 'Diseñamos, construimos y te mostramos avances en el camino.' },
+      { title: 'Lanzamiento', text: 'Publicamos, medimos y seguimos mejorando con contenido y pauta.' },
+    ],
+  },
+  plans: {
+    eyebrow: 'Planes',
+    title: 'Elige un punto de partida. Lo demás lo ajustamos a ti.',
+    lead: 'Precios de referencia en pesos colombianos (COP). Cada proyecto recibe una propuesta según lo que necesitas.',
+    from: 'Desde',
+    recommended: 'Recomendado',
+    cta: 'Cotizar',
+    groups: [
+      {
+        id: 'web',
+        label: 'Web',
+        note: 'El dominio y el hosting se pagan por separado y están a cargo del cliente.',
+        plans: [
+          { name: 'Landing page', price: '$500.000', description: 'Una página para presentar tu negocio.', features: ['Diseño de una página', 'Formulario de contacto', 'Adaptada a celular', 'SEO básico'] },
+          { name: 'Sitio web', price: '$1.800.000', description: 'Más espacio para tus servicios.', features: ['De 3 a 5 páginas', 'Navegación organizada', 'Formulario y WhatsApp', 'SEO básico'], featured: true },
+          { name: 'Tienda Shopify', price: 'A cotizar', description: 'Vende en línea.', features: ['Catálogo de productos', 'Pagos en línea', 'Diseño adaptado a tu marca', 'Precio según tu proyecto'] },
+        ],
+      },
+      {
+        id: 'brand',
+        label: 'Marca',
+        note: 'Recibes los archivos finales en todos los formatos que necesitas.',
+        plans: [
+          { name: 'Diseño de logo', price: '$600.000', description: 'Logo nuevo o rediseño.', features: ['Logo desde cero o rediseño', 'Versiones a color y blanco y negro', 'Archivos para web e impresión'] },
+          { name: 'Identidad completa', price: '$900.000', description: 'Logo más manual de marca.', features: ['2 propuestas de logo', 'Paleta de colores y tipografías', 'Guía de uso de marca', 'Archivos para web e impresión'], featured: true },
+        ],
+      },
+      {
+        id: 'social',
+        label: 'Redes sociales',
+        note: 'Hasta 2 redes sociales, calendario de contenido y textos incluidos. Duración mínima de 3 meses.',
+        plans: [
+          { name: 'Start', price: '$1.750.000', period: '/mes', description: '10 contenidos al mes.', features: ['3 reels', '5 posts', '2 carruseles', '7 historias'] },
+          { name: 'Growth', price: '$2.150.000', period: '/mes', description: '14 contenidos al mes.', features: ['5 reels', '5 posts', '4 carruseles', '10 historias'], featured: true },
+          { name: 'Élite', price: '$2.550.000', period: '/mes', description: '24 contenidos al mes.', features: ['8 reels', '10 posts', '6 carruseles', '16 historias'] },
+        ],
+      },
+      {
+        id: 'ads',
+        label: 'Meta Ads',
+        note: 'La inversión en anuncios se paga directamente a Meta. Recomendamos desde $600.000 COP al mes.',
+        plans: [
+          { name: 'Start', price: '$950.000', period: '/mes', description: 'Llega a las personas correctas.', features: ['Hasta 2 campañas', 'Selección de público', 'Un objetivo: visitas o interacción', 'Informe y reunión mensual'] },
+          { name: 'Growth', price: '$1.400.000', period: '/mes', description: 'Convierte alcance en clientes.', features: ['Hasta 5 campañas', 'Públicos por intereses y similares', 'Objetivos: contactos, mensajes o ventas', 'Informe y reunión cada 15 días'], featured: true },
+        ],
+      },
+    ],
+  },
+  work: {
+    eyebrow: 'Proyectos',
+    title: 'Marcas que crecen con Nearpeak.',
+    caseTag: 'Impuestos y contabilidad · New Jersey, EE. UU.',
+    caseTitle: 'Tax Resolution',
+    caseText: 'Contenido mensual para Instagram dirigido a la comunidad hispana en New Jersey, más campañas en Meta Ads para ganar seguidores y conversaciones por WhatsApp.',
+    caseServices: ['Contenido para redes', 'Meta Ads', 'Estrategia de contenido'],
+    nextTitle: 'Tu marca puede ser la siguiente.',
+    nextText: 'Cuéntanos de tu negocio y te mostramos lo que podemos construir juntos.',
+    nextCta: 'Empezar un proyecto',
+  },
+  faq: {
+    eyebrow: 'Preguntas frecuentes',
+    title: 'Lo que más nos preguntan.',
+    items: [
+      { q: '¿Cuánto se demora una página web?', a: 'Una landing page suele tomar de 1 a 2 semanas y un sitio de 3 a 5 páginas de 3 a 4 semanas, según qué tan rápido tengamos tu contenido.' },
+      { q: '¿Cómo son los pagos?', a: 'El pago se hace por transferencia bancaria. Los planes de redes tienen una duración mínima de 3 meses. Tu propuesta incluye las condiciones exactas.' },
+      { q: '¿La pauta está incluida en los planes de Meta Ads?', a: 'No. Nuestros planes cubren la estrategia y la gestión. El presupuesto de los anuncios lo pagas directamente a Meta.' },
+      { q: '¿Quién paga el dominio y el hosting?', a: 'El cliente, para que todo quede a tu nombre. Nosotros te ayudamos a configurarlo.' },
+      { q: '¿Trabajan con negocios fuera de mi ciudad?', a: 'Sí. Trabajamos 100% en remoto con clientes en toda Colombia y en Estados Unidos.' },
+      { q: '¿Pueden hacer contenido en inglés?', a: 'Sí. Creamos contenido en español, inglés o ambos, ideal si también le vendes a clientes en el exterior.' },
+    ],
+  },
+  contact: {
+    eyebrow: 'Contacto',
+    title: '¿Creamos algo increíble juntos?',
+    lead: 'Cuéntanos tu idea y encontremos el servicio ideal para tu negocio. Respondemos rápido.',
+    name: 'Tu nombre',
+    business: 'Nombre del negocio',
+    service: '¿Qué necesitas?',
+    servicePlaceholder: 'Elige un servicio',
+    message: 'Cuéntanos de tu proyecto',
+    submit: 'Enviar por WhatsApp',
+    whatsappIntro: '¡Hola Nearpeak! Quiero hablar sobre un proyecto.',
+    or: 'O escríbenos directamente',
+    emailLabel: 'Correo',
+    whatsappLabel: 'WhatsApp',
+  },
+  footer: { tagline: 'Software nearshore desde Colombia.', rights: 'Todos los derechos reservados.', switchLabel: 'View in English' },
+  floatingWhatsapp: 'Escríbenos por WhatsApp',
+};

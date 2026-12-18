@@ -1,0 +1,11 @@
+---
+// Animated version of the Nearpeak "two peaks" symbol.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+<svg class:list={['peaks', className]} viewBox="0 20 200 160" aria-hidden="true">
+  <path class="peak peak-small" d="M20 160 L80 82 L118 132" pathLength="1" />
+  <path class="peak peak-tall" d="M78 160 L132 46 L184 160" pathLength="1" />
+</svg>
