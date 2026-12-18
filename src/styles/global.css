@@ -226,6 +226,7 @@ body.has-pointer .cursor-glow { opacity: 1; }
 /* Process */
 .process { position: relative; }
 .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; position: relative; }
+.process-dots { display: none; }
 .process-line { position: absolute; left: 22px; right: 22px; top: 22px; height: 2px; background: var(--line); }
 .process-line span { display: block; height: 100%; background: linear-gradient(90deg, var(--coral-light), var(--coral)); transform-origin: 0 50%; transform: scaleX(var(--line-progress, 0)); }
 .process-dot {
@@ -376,17 +377,40 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .hero-inner, .why-inner, .faq-inner, .contact-card { grid-template-columns: 1fr; }
   .hero-visual { order: -1; width: min(300px, 70%); margin: 0 auto -10px; }
   .why-inner, .faq-inner { gap: 40px; }
-  .process-steps { grid-template-columns: 1fr 1fr; row-gap: 44px; }
   .process-line { display: none; }
+  /* Process steps become a swipeable slider on mobile. */
+  .process-steps {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: -24px; padding: 4px 24px 8px; scroll-padding-inline: 24px;
+  }
+  .process-steps::-webkit-scrollbar { display: none; }
+  .process-step {
+    flex: 0 0 82%; scroll-snap-align: start; padding: 28px 24px 30px;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--ink-2);
+  }
+  .process-step .process-dot { margin-bottom: 22px; }
+  .js .process-step.reveal { opacity: 1; transform: none; }
+  .process-step .process-dot { background: var(--coral); color: var(--ink); }
+  .process-dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
+  .process-dots button { width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0; background: var(--line-strong); cursor: pointer; transition: width 0.35s var(--ease), background 0.3s; }
+  .process-dots button.active { width: 26px; background: var(--coral); }
+  /* Plan tabs stay on one line and scroll sideways if needed. */
+  .tabs { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; }
   .plans-grid.cols-3, .plans-grid.cols-2 { grid-template-columns: minmax(0, 440px); }
   .case-card { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
-  .services-grid, .process-steps { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .tabs { width: 100%; }
+  .tab { flex: 1 0 auto; }
+  .tab-indicator { top: 4px; }
   .stat { padding: 24px; gap: 18px; }
   .stat-value { min-width: 90px; }
-  .tab { padding: 9px 14px; font-size: 0.86rem; }
+  .tab { padding: 9px 10px; font-size: 0.8rem; }
+  .tabs { gap: 0; padding: 4px; }
   .copyright { margin-left: 0; }
   .whatsapp-float { height: 54px; padding: 0 14px; }
 }

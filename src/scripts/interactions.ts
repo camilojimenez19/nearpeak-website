@@ -95,6 +95,7 @@ function activateTab(tab: HTMLButtonElement): void {
     }
   });
   moveIndicator(tab);
+  tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
 }
 
 tabs.forEach((tab, index) => {
@@ -222,3 +223,25 @@ document.querySelectorAll<HTMLAnchorElement>('[data-calendly]').forEach((link) =
       .catch(() => window.open(link.href, '_blank', 'noopener'));
   });
 });
+
+// Process slider (mobile): keep the dots in sync with the swiped step.
+const stepsTrack = document.querySelector<HTMLElement>('.process-steps');
+const stepDots = Array.from(document.querySelectorAll<HTMLButtonElement>('.process-dots button'));
+if (stepsTrack && stepDots.length) {
+  const steps = Array.from(stepsTrack.children) as HTMLElement[];
+  const syncDots = () => {
+    const left = stepsTrack.scrollLeft;
+    let current = 0;
+    steps.forEach((step, i) => {
+      if (Math.abs(step.offsetLeft - stepsTrack.offsetLeft - left) < Math.abs(steps[current].offsetLeft - stepsTrack.offsetLeft - left)) current = i;
+    });
+    if (stepsTrack.scrollLeft + stepsTrack.clientWidth >= stepsTrack.scrollWidth - 4) current = steps.length - 1;
+    stepDots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+  };
+  stepsTrack.addEventListener('scroll', () => requestAnimationFrame(syncDots), { passive: true });
+  stepDots.forEach((dot, i) =>
+    dot.addEventListener('click', () =>
+      stepsTrack.scrollTo({ left: steps[i].offsetLeft - stepsTrack.offsetLeft - 24, behavior: reducedMotion ? 'auto' : 'smooth' }),
+    ),
+  );
+}

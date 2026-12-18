@@ -156,6 +156,9 @@ const year = new Date().getFullYear();
             </li>
           ))}
           </ol>
+          <div class="process-dots" aria-hidden="true">
+            {t.process.steps.map((_, i) => <button type="button" tabindex="-1" class:list={[{ active: i === 0 }]} data-step={i}></button>)}
+          </div>
         </div>
       </div>
     </section>
