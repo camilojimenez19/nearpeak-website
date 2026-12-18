@@ -395,3 +395,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
   .cursor-glow { display: none; }
 }
+
+/* Calendly booking */
+.contact-book { margin-top: 34px; padding: 22px; border: 1px solid var(--line-strong); border-radius: 18px; background: rgba(20, 17, 16, 0.5); }
+.contact-book p { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+.contact-book .btn svg { width: 18px; height: 18px; }
+.calendly-overlay { z-index: 100 !important; }

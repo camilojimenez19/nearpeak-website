@@ -15,7 +15,7 @@ const base = import.meta.env.BASE_URL;
 const otherLangHref = lang === 'en' ? `${base}es/` : base;
 const otherLangCode = lang === 'en' ? 'ES' : 'EN';
 const waHref = whatsappLink(t.contact.whatsappIntro);
-const heroPrimaryHref = lang === 'es' ? waHref : '#contact';
+const heroPrimaryHref = lang === 'es' ? waHref : contact.calendlyUrl;
 const year = new Date().getFullYear();
 ---
 <BaseLayout lang={lang} t={t}>
@@ -40,7 +40,7 @@ const year = new Date().getFullYear();
           <span class:list={[{ active: lang === 'en' }]}>EN</span>
           <span class:list={[{ active: lang === 'es' }]}>ES</span>
         </a>
-        <a class="btn btn-primary btn-sm magnetic" href="#contact">{t.nav.cta}</a>
+        <a class="btn btn-primary btn-sm magnetic" href={contact.calendlyUrl} target="_blank" rel="noopener" data-calendly>{t.nav.cta}</a>
         <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">
           <span></span><span></span>
         </button>
@@ -63,7 +63,7 @@ const year = new Date().getFullYear();
           </h1>
           <p class="lead reveal">{t.hero.lead}</p>
           <div class="hero-ctas reveal">
-            <a class="btn btn-primary magnetic" href={heroPrimaryHref} target={lang === 'es' ? '_blank' : undefined} rel={lang === 'es' ? 'noopener' : undefined}>
+            <a class="btn btn-primary magnetic" href={heroPrimaryHref} target="_blank" rel="noopener" data-calendly={lang === 'en' ? '' : undefined}>
               {t.hero.primary}
               <span class="arrow" aria-hidden="true">→</span>
             </a>
@@ -289,6 +289,13 @@ const year = new Date().getFullYear();
             <p class="eyebrow">{t.contact.eyebrow}</p>
             <h2>{t.contact.title}</h2>
             <p class="lead">{t.contact.lead}</p>
+            <div class="contact-book">
+              <p>{t.contact.bookText}</p>
+              <a class="btn btn-ghost" href={contact.calendlyUrl} target="_blank" rel="noopener" data-calendly>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
+                {t.contact.book}
+              </a>
+            </div>
             <p class="contact-or">{t.contact.or}</p>
             <ul class="contact-links">
               <li>

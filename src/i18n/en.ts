@@ -51,7 +51,7 @@ export const en: Dictionary = {
     eyebrow: 'How we work',
     title: 'From first call to launch in four steps.',
     steps: [
-      { title: 'Discovery call', text: 'A free 20-minute call to understand your business and goals.' },
+      { title: 'Discovery call', text: 'A free 30-minute video call to understand your business and goals.' },
       { title: 'Proposal', text: 'A clear proposal with scope, timeline and price. No surprises.' },
       { title: 'Design & build', text: 'We design, build and share progress with you along the way.' },
       { title: 'Launch & grow', text: 'We launch, measure and keep improving with content and ads.' },
@@ -138,6 +138,8 @@ export const en: Dictionary = {
     servicePlaceholder: 'Choose a service',
     message: 'Tell us about your project',
     submit: 'Send via WhatsApp',
+    book: 'Book a free call',
+    bookText: 'Prefer to talk? Pick a time for a free 30-minute video call.',
     whatsappIntro: "Hi Nearpeak! I'd like to talk about a project.",
     or: 'Or reach us directly',
     emailLabel: 'Email',

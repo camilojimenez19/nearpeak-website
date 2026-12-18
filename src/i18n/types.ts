@@ -27,7 +27,7 @@ export interface Dictionary {
   plans: { eyebrow: string; title: string; lead: string; from: string; recommended: string; cta: string; groups: PlanGroup[] };
   work: { eyebrow: string; title: string; caseTag: string; caseTitle: string; caseText: string; caseServices: string[]; nextTitle: string; nextText: string; nextCta: string };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
-  contact: { eyebrow: string; title: string; lead: string; name: string; business: string; service: string; servicePlaceholder: string; message: string; submit: string; whatsappIntro: string; or: string; emailLabel: string; whatsappLabel: string };
+  contact: { eyebrow: string; title: string; lead: string; name: string; business: string; service: string; servicePlaceholder: string; message: string; submit: string; book: string; bookText: string; whatsappIntro: string; or: string; emailLabel: string; whatsappLabel: string };
   footer: { tagline: string; rights: string; switchLabel: string };
   floatingWhatsapp: string;
 }

@@ -1,3 +1,5 @@
+export {};
+
 // Page interactions: scroll reveals, header state, tabs, spotlight cards,
 // cursor glow, magnetic buttons, mobile menu and the WhatsApp contact form.
 
@@ -181,4 +183,42 @@ form?.addEventListener('submit', (event) => {
   ].filter((line) => line !== '');
   const url = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
   window.open(url, '_blank', 'noopener');
+});
+
+// Calendly popup: load the widget only when a booking button is first clicked.
+// Without JavaScript the links still open Calendly in a new tab.
+declare global {
+  interface Window {
+    Calendly?: { initPopupWidget: (options: { url: string }) => void };
+  }
+}
+
+let calendlyLoader: Promise<void> | null = null;
+
+function loadCalendly(): Promise<void> {
+  if (calendlyLoader) return calendlyLoader;
+  calendlyLoader = new Promise((resolve, reject) => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://assets.calendly.com/assets/external/widget.css';
+    document.head.append(css);
+    const script = document.createElement('script');
+    script.src = 'https://assets.calendly.com/assets/external/widget.js';
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error('Calendly failed to load'));
+    document.head.append(script);
+  });
+  return calendlyLoader;
+}
+
+document.querySelectorAll<HTMLAnchorElement>('[data-calendly]').forEach((link) => {
+  link.addEventListener('pointerenter', () => void loadCalendly().catch(() => undefined), { once: true });
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    const url = `${link.href}${link.href.includes('?') ? '&' : '?'}hide_gdpr_banner=1&locale=${document.documentElement.lang}`;
+    loadCalendly()
+      .then(() => window.Calendly?.initPopupWidget({ url }))
+      .catch(() => window.open(link.href, '_blank', 'noopener'));
+  });
 });

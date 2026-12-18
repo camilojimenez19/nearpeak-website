@@ -7,7 +7,7 @@ export const es: Dictionary = {
       'Nearpeak crea páginas web, tiendas en línea, identidad de marca, contenido para redes y campañas en Meta Ads para negocios en Colombia, con estándar internacional.',
     locale: 'es_CO',
   },
-  nav: { services: 'Servicios', why: 'Por qué', process: 'Proceso', plans: 'Planes', work: 'Proyectos', faq: 'Preguntas', cta: 'Hablemos' },
+  nav: { services: 'Servicios', why: 'Por qué', process: 'Proceso', plans: 'Planes', work: 'Proyectos', faq: 'Preguntas', cta: 'Agendar llamada' },
   hero: {
     eyebrow: 'Hecho en Colombia · Estándar internacional',
     titleStart: 'Lleva tu negocio',
@@ -51,7 +51,7 @@ export const es: Dictionary = {
     eyebrow: 'Cómo trabajamos',
     title: 'De la primera conversación al lanzamiento en cuatro pasos.',
     steps: [
-      { title: 'Conversación', text: 'Una llamada o chat gratis para entender tu negocio y tus metas.' },
+      { title: 'Conversación', text: 'Una videollamada gratis de 30 minutos para entender tu negocio y tus metas.' },
       { title: 'Propuesta', text: 'Una propuesta clara con alcance, tiempos y precio. Sin sorpresas.' },
       { title: 'Diseño y desarrollo', text: 'Diseñamos, construimos y te mostramos avances en el camino.' },
       { title: 'Lanzamiento', text: 'Publicamos, medimos y seguimos mejorando con contenido y pauta.' },
@@ -138,6 +138,8 @@ export const es: Dictionary = {
     servicePlaceholder: 'Elige un servicio',
     message: 'Cuéntanos de tu proyecto',
     submit: 'Enviar por WhatsApp',
+    book: 'Agendar videollamada',
+    bookText: '¿Prefieres hablar? Elige un horario para una videollamada gratis de 30 minutos.',
     whatsappIntro: '¡Hola Nearpeak! Quiero hablar sobre un proyecto.',
     or: 'O escríbenos directamente',
     emailLabel: 'Correo',

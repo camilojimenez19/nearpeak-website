@@ -3,6 +3,7 @@ export const contact = {
   whatsappDisplay: '+57 324 493 7738',
   email: 'jucajigue@gmail.com',
   instagram: '',
+  calendlyUrl: 'https://calendly.com/nearpeak/30min',
 };
 
 export const whatsappLink = (message: string) =>
