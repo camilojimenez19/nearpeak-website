@@ -37,7 +37,7 @@ export const en: Dictionary = {
     title: 'Close enough to collaborate. Priced to let you grow.',
     lead: 'Nearshore means working with a team that shares your hours and speaks your language, without US agency prices.',
     stats: [
-      { value: '0–1h', label: 'Time difference with the US East Coast' },
+      { value: '0-1h', label: 'Time difference with the US East Coast' },
       { value: '2', label: 'Languages: English & Spanish' },
       { value: '1', label: 'Team for web, brand and marketing' },
     ],
